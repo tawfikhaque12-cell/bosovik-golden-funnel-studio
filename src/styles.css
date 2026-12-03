@@ -154,6 +154,10 @@
   background-image: var(--gradient-gold);
   background-clip: text;
   color: transparent;
+  /* room for italic overhang so the last letter of each line is not clipped */
+  box-decoration-break: clone;
+  padding-right: 0.14em;
+  margin-right: -0.14em;
 }
 
 /* Condensed uppercase display heading */

@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Outbound links (checkout, quiz, Amazon) live in `src/lib/links.ts`; import from there, never hard-code. Why: the user swaps these links.
+- Page copy is verbatim from the user's PDF; change wording only when the user asks. Why: explicit user constraint.
+- Dark-only theme: tokens in `:root` of `src/styles.css` (no `.dark` block); gold comes from `--primary`, `--gold-deep`, `--gold-bright`. Why: palette is derived from the logo.
+- Scroll animations use `<Reveal>` (`src/components/Reveal.tsx`); buttons use the `btn-glow` / `btn-gold` utilities. Why: one motion and button language across pages.
+- Media is served through `src/assets/*.asset.json` pointers; shared header/footer wrap `<Outlet />` in `__root.tsx`.

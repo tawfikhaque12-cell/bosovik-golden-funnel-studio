@@ -260,6 +260,25 @@ function Revolution() {
           </div>
         </Reveal>
       </div>
+      <Reveal className="mx-auto mt-16 max-w-4xl px-5 lg:mt-20">
+        <div className="relative overflow-hidden rounded-2xl bg-background shadow-[0_40px_120px_-40px_var(--glow-gold)] ring-1 ring-primary/40">
+          <iframe
+            src="https://www.youtube.com/embed/sE0dSyLEKNY"
+            title="The AIQ Revolution video"
+            width={1337}
+            height={752}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="block aspect-video h-auto w-full border-0"
+          />
+        </div>
+        <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
+          © 2026 The AIQ Revolution. All rights reserved. Published by The Genius Detox™ &amp; The
+          AIQ Revolution™. Founder, Angierain
+        </p>
+      </Reveal>
     </section>
   );
 }

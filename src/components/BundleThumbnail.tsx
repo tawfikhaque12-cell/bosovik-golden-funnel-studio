@@ -7,7 +7,7 @@ import bundlePoster from "@/assets/bundle-cover-poster.jpg.asset.json";
  * Animated product bundle cover: loops silently on its own with a play button
  * over it. A click fades the cover out and plays the YouTube video.
  */
-const EMBED_URL = "https://www.youtube.com/embed/bfbyXmSb2IY?autoplay=1&rel=0";
+const EMBED_URL = "https://www.youtube.com/embed/mLbWaFlX1Gg?autoplay=1&rel=0";
 
 export function BundleThumbnail() {
   const coverRef = useRef<HTMLVideoElement>(null);

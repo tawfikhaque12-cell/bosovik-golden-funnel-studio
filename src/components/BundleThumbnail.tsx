@@ -1,38 +1,37 @@
 import { Play } from "lucide-react";
 import { useRef, useState } from "react";
-import film from "@/assets/brand-film.mp4.asset.json";
 import bundleVideo from "@/assets/bundle-cover.mp4.asset.json";
 import bundlePoster from "@/assets/bundle-cover-poster.jpg.asset.json";
 
 /**
  * Animated product bundle cover: loops silently on its own with a play button
- * over it. A click fades the cover out and plays the actual video, with sound.
+ * over it. A click fades the cover out and plays the YouTube video.
  */
+const EMBED_URL = "https://www.youtube.com/embed/bfbyXmSb2IY?autoplay=1&rel=0";
+
 export function BundleThumbnail() {
   const coverRef = useRef<HTMLVideoElement>(null);
-  const filmRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
   const start = () => {
     setStarted(true);
     coverRef.current?.pause();
-    void filmRef.current?.play();
   };
 
   return (
     <div className="group relative aspect-video w-full max-w-[600px] overflow-hidden rounded-xl bg-surface-deep shadow-[0_30px_80px_-30px_var(--glow-gold)] ring-1 ring-primary/30 transition-all duration-500 hover:ring-primary/70">
-      <video
-        ref={filmRef}
-        controls={started}
-        playsInline
-        preload="none"
-        width={512}
-        height={288}
-        aria-label="Product Bundle video"
-        className="absolute inset-0 size-full object-contain"
-      >
-        <source src={film.url} type="video/mp4" />
-      </video>
+      {started && (
+        <iframe
+          src={EMBED_URL}
+          title="Product Bundle video"
+          width={1337}
+          height={752}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="absolute inset-0 size-full border-0"
+        />
+      )}
       <button
         type="button"
         onClick={start}

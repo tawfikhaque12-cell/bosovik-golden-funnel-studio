@@ -1,30 +1,69 @@
+import { Play } from "lucide-react";
+import { useRef, useState } from "react";
+import film from "@/assets/brand-film.mp4.asset.json";
 import bundleVideo from "@/assets/bundle-cover.mp4.asset.json";
 import bundlePoster from "@/assets/bundle-cover-poster.jpg.asset.json";
-import { CHECKOUT_URL } from "@/lib/links";
 
 /**
- * Animated product bundle cover: plays on its own, silently, in a loop, with no
- * controls, and the whole thumbnail links to the product page in the same tab.
+ * Animated product bundle cover: loops silently on its own with a play button
+ * over it. A click fades the cover out and plays the actual video, with sound.
  */
 export function BundleThumbnail() {
+  const coverRef = useRef<HTMLVideoElement>(null);
+  const filmRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  const start = () => {
+    setStarted(true);
+    coverRef.current?.pause();
+    void filmRef.current?.play();
+  };
+
   return (
-    <a
-      href={CHECKOUT_URL}
-      aria-label="Product Bundle Preview — open the product bundle page"
-      className="group block w-full max-w-[600px] cursor-pointer overflow-hidden rounded-xl no-underline shadow-[0_30px_80px_-30px_var(--glow-gold)] ring-1 ring-primary/30 transition-all duration-500 hover:-translate-y-1.5 hover:ring-primary/70"
-    >
+    <div className="group relative aspect-video w-full max-w-[600px] overflow-hidden rounded-xl bg-surface-deep shadow-[0_30px_80px_-30px_var(--glow-gold)] ring-1 ring-primary/30 transition-all duration-500 hover:ring-primary/70">
       <video
-        autoPlay
-        muted
-        loop
+        ref={filmRef}
+        controls={started}
         playsInline
-        poster={bundlePoster.url}
+        preload="none"
         width={512}
         height={288}
-        className="block aspect-video h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+        aria-label="Product Bundle video"
+        className="absolute inset-0 size-full object-contain"
       >
-        <source src={bundleVideo.url} type="video/mp4" />
+        <source src={film.url} type="video/mp4" />
       </video>
-    </a>
+      <button
+        type="button"
+        onClick={start}
+        disabled={started}
+        aria-label="Play the Product Bundle video"
+        className={`absolute inset-0 block cursor-pointer transition-opacity duration-700 ease-out ${
+          started ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+      >
+        <video
+          ref={coverRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={bundlePoster.url}
+          width={512}
+          height={288}
+          className="block size-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+        >
+          <source src={bundleVideo.url} type="video/mp4" />
+        </video>
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="relative grid size-16 place-items-center">
+            <span className="animate-pulse-ring absolute inset-0 rounded-full border border-primary/70" />
+            <span className="grid size-16 place-items-center rounded-full bg-surface-deep/55 text-gold-bright ring-1 ring-primary/60 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+              <Play className="ml-1 size-6 fill-current" />
+            </span>
+          </span>
+        </span>
+      </button>
+    </div>
   );
 }

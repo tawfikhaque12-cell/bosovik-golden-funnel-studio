@@ -26,8 +26,8 @@ export function SiteFooter() {
         className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(ellipse_50%_100%_at_50%_0%,var(--glow-gold),transparent_70%)] opacity-40"
       />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16">
-        <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between">
-          <Reveal variant="zoom">
+        <div className="flex flex-col items-center gap-10 md:grid md:grid-cols-[1fr_auto_1fr]">
+          <Reveal variant="zoom" className="md:justify-self-start">
             <img
               src={logo.url}
               alt="The Genius Detox — The AIQ Revolution. Founder, Angierain"
@@ -37,7 +37,16 @@ export function SiteFooter() {
               className="h-56 w-auto"
             />
           </Reveal>
-          <div className="flex flex-col items-center gap-6 md:items-end">
+          <nav className="flex items-center gap-8 text-sm md:justify-self-center" aria-label="Footer">
+            <Link to="/" className="text-foreground/80 transition-colors hover:text-primary">
+              Home
+            </Link>
+            <span aria-hidden className="h-4 w-px bg-border" />
+            <Link to="/about" className="text-foreground/80 transition-colors hover:text-primary">
+              About
+            </Link>
+          </nav>
+          <div className="flex flex-col items-center gap-6 md:items-end md:justify-self-end">
             <ul className="flex items-center gap-3" aria-label="Social media">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <li key={label}>
@@ -54,15 +63,6 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <nav className="flex items-center gap-8 text-sm" aria-label="Footer">
-              <Link to="/" className="text-foreground/80 transition-colors hover:text-primary">
-                Home
-              </Link>
-              <span aria-hidden className="h-4 w-px bg-border" />
-              <Link to="/about" className="text-foreground/80 transition-colors hover:text-primary">
-                About
-              </Link>
-            </nav>
           </div>
         </div>
         <p className="mx-auto max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">

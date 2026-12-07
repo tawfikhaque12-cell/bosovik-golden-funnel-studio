@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ShieldCheck, Timer, X } from "lucide-react";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 
@@ -968,9 +968,9 @@ function FinalCta() {
           </p>
         </Reveal>
         <Reveal variant="zoom" delay={300} className="mt-12">
-          <a href={CHECKOUT_URL} className="btn-gold text-base sm:text-lg">
+          <Link to="/" hash="pricing" className="btn-gold text-base sm:text-lg">
             👉 Yes! I Want The Genius Detox System Now ($47) →
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

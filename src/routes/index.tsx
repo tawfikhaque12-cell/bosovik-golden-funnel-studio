@@ -721,7 +721,10 @@ function Pricing() {
       />
       <div className="mx-auto max-w-4xl px-5">
         <Reveal variant="zoom">
-          <div className="rounded-3xl border border-primary/50 bg-card p-8 text-center shadow-[0_40px_120px_-50px_var(--glow-gold)] sm:p-14">
+          <div
+            id="pricing-guarantee"
+            className="scroll-mt-6 rounded-3xl border border-primary/50 bg-card p-8 text-center shadow-[0_40px_120px_-50px_var(--glow-gold)] sm:p-14"
+          >
             <p className="text-xs font-medium tracking-[0.3em] text-primary uppercase">
               Pricing &amp; Guarantee
             </p>
@@ -968,7 +971,7 @@ function FinalCta() {
           </p>
         </Reveal>
         <Reveal variant="zoom" delay={300} className="mt-12">
-          <Link to="/" hash="pricing" className="btn-gold text-base sm:text-lg">
+          <Link to="/" hash="pricing-guarantee" className="btn-gold text-base sm:text-lg">
             👉 Yes! I Want The Genius Detox System Now ($47) →
           </Link>
         </Reveal>

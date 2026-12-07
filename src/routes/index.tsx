@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ShieldCheck, Timer, X } from "lucide-react";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 
@@ -11,7 +11,7 @@ import { BrandFilm, type BrandFilmHandle } from "@/components/BrandFilm";
 import { BundleThumbnail } from "@/components/BundleThumbnail";
 import { FaqItem } from "@/components/FaqItem";
 import { Reveal } from "@/components/Reveal";
-import { CHECKOUT_URL, QUIZ_URL } from "@/lib/links";
+import { CHECKOUT_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 const TITLE = "The Genius Detox™ System — Break the Parenting Deadlock";
@@ -928,9 +928,9 @@ function Faq() {
         </Reveal>
 
         <Reveal variant="zoom" className="mt-14 text-center">
-          <a href={QUIZ_URL} target="_blank" rel="noopener noreferrer" className="btn-glow">
+          <Link to="/" hash="pricing" className="btn-glow">
             👉 🔍 Take the Free 3-Minute Stewardship Diagnostic Quiz →
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

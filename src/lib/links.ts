@@ -1,6 +1,6 @@
 // Outbound links used across the site.
 export const CHECKOUT_URL = "https://www.thegeniusdetox.com/order";
-export const QUIZ_URL = "https://thegeniusdetox.vercel.app/";
+export const QUIZ_URL = "https://www.thegeniusdetox.com/quiz";
 export const AMAZON_BOOK_URL = "https://tinyurl.com/vkuefhh7";
 
 // Social profiles shown in the footer.

@@ -274,6 +274,16 @@ function Revolution() {
             className="block aspect-video h-auto w-full border-0"
           />
         </div>
+        <div className="mt-[20px] text-center">
+          <a
+            href={QUIZ_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-gold max-w-full text-base sm:text-lg"
+          >
+            👉 🔍 Take the Free 3-Minute Stewardship Diagnostic Quiz →
+          </a>
+        </div>
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
           © 2026 The AIQ Revolution. All rights reserved. Published by The Genius Detox™ &amp; The
           AIQ Revolution™. Founder, Angierain
